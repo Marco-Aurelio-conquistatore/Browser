@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import org.mozilla.geckoview.GeckoRuntime
 import org.mozilla.geckoview.GeckoSession
 import org.mozilla.geckoview.GeckoView
+import android.widget.Button
 
 class MainActivity : AppCompatActivity() {
 
