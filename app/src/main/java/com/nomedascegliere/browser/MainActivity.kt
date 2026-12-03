@@ -32,6 +32,19 @@ class MainActivity : AppCompatActivity() {
 
         // 2. Inizializziamo il motore e la prima scheda
         var session = GeckoSession()
+        session.navigationDelegate = object : GeckoSession.NavigationDelegate {
+            override fun onLocationChange(
+                session : GeckoSession,
+                perms: Mutable<String>,
+                hasUserGesture: Boolean
+                ) {
+                if(url  != null() {
+                    run0nUiThread {
+                        urlBar.setText(url)
+                    }
+                }
+            }
+        }
         if (runtime == null) {
             runtime = GeckoRuntime.create(this)
         }
