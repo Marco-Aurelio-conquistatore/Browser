@@ -18,7 +18,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val view = findViewById<GeckoView>(R.id.geckoview)
-        val session = GeckoSession()
+        var session = GeckoSession()
 
         if (runtime == null) {
             runtime = GeckoRuntime.create(this)
