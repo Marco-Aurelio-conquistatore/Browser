@@ -44,12 +44,12 @@ btnSettings.setOnClickListener {
     builder.setMessage("Vuoi abilitare o disabilitare i JavaScript per questa sessione?")
     
     builder.setPositiveButton("Attiva JS") { dialog, _ ->
-        session.settings.setJavaScriptEnabled(true)
+        session.settings.setAllowJavascript(true)
         dialog.dismiss()
     }
 
     builder.setNegativeButton("Disattiva JS") { dialog, _ ->
-        session.settings.setJavaScriptEnabled(false)
+        session.settings.setAllowJavaScript(false)
         dialog.dismiss()
     }
     
