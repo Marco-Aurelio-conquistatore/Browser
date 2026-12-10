@@ -33,21 +33,21 @@ class MainActivity : AppCompatActivity() {
         // 2. Inizializziamo il motore e la prima scheda
         var session = GeckoSession()
                 // SENSORE PER LA BARRA DEGLI INDIRIZZI
-        session.navigationDelegate = object : GeckoSession.NavigationDelegate {
-            override fun onLocationChange(
-                session: GeckoSession,
-                url: String?,
-                perms: MutableList<String>,
-                hasUserGesture: Boolean
-            ) {
-                // Se c'è un nuovo indirizzo, aggiornalo nella barra in alto
-                if (url != null) {
-                    runOnUiThread {
-                        urlBar.setText(url)
-                    }
-                }
+       // SENSORE PER LA BARRA DEGLI INDIRIZZI
+session.navigationDelegate = object : GeckoSession.NavigationDelegate {
+    override fun onLocationChange(
+        session: GeckoSession,
+        url: String?,
+        perms: List<GeckoSession.PermissionDelegate.ContentPermission>,
+        hasUserGesture: Boolean
+    ) {
+        if (url != null) {
+            runOnUiThread {
+                urlBar.setText(url)
             }
         }
+    }
+}
         session.navigationDelegate = object : GeckoSession.NavigationDelegate {
             override fun onLocationChange(
                 session : GeckoSession,
