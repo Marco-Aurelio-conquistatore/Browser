@@ -45,12 +45,17 @@ class MainActivity : AppCompatActivity() {
                 perms: List<GeckoSession.PermissionDelegate.ContentPermission>,
                 hasUserGesture: Boolean
             ) {
-                if (url != null) {
+                                if (url != null) {
                     runOnUiThread {
-                        urlBar.setText(url)
+                        // Usiamo 'when' per decidere cosa scrivere nella barra
+                        when {
+                            url.endsWith("index.html") -> urlBar.setText("Home")
+                            url.endsWith("gioco.html") -> urlBar.setText("Giochino")
+                            url.startsWith("resource://") -> urlBar.setText("Pagina Locale")
+                            else -> urlBar.setText(url)
+                        }
                     }
                 }
-            }
         }
 
         // 4. Logica del pulsante "Vai"
