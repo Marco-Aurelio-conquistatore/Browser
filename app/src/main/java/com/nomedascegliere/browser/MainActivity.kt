@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity() {
         session.open(runtime!!)
         view.setSession(session)
 
-        // 3. SENSORE PER LA BARRA DEGLI INDIRIZZI (NavigationDelegate)
+        // 3. SENSORE PER LA BARRA (Scheda iniziale)
         session.navigationDelegate = object : GeckoSession.NavigationDelegate {
             override fun onLocationChange(
                 session: GeckoSession,
@@ -45,9 +45,8 @@ class MainActivity : AppCompatActivity() {
                 perms: List<GeckoSession.PermissionDelegate.ContentPermission>,
                 hasUserGesture: Boolean
             ) {
-                                if (url != null) {
+                if (url != null) {
                     runOnUiThread {
-                        // Usiamo 'when' per decidere cosa scrivere nella barra
                         when {
                             url.endsWith("index.html") -> urlBar.setText("Home")
                             url.endsWith("gioco.html") -> urlBar.setText("Giochino")
@@ -56,6 +55,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                 }
+            }
         }
 
         // 4. Logica del pulsante "Vai"
@@ -92,7 +92,12 @@ class MainActivity : AppCompatActivity() {
                 ) {
                     if (url != null) {
                         runOnUiThread {
-                            urlBar.setText(url)
+                            when {
+                                url.endsWith("index.html") -> urlBar.setText("Home")
+                                url.endsWith("gioco.html") -> urlBar.setText("Giochino")
+                                url.startsWith("resource://") -> urlBar.setText("Pagina Locale")
+                                else -> urlBar.setText(url)
+                            }
                         }
                     }
                 }
@@ -101,7 +106,8 @@ class MainActivity : AppCompatActivity() {
 
         // 7. Logica Impostazioni (AlertDialog)
         btnSettings.setOnClickListener {
-            val builder = AlertDialog.Builder(this)
+            // Uso this@MainActivity per evitare errori di Context
+            val builder = AlertDialog.Builder(this@MainActivity)
             builder.setTitle("Impostazioni")
             builder.setMessage("Vuoi abilitare o disabilitare i JavaScript per questa scheda?")
             
