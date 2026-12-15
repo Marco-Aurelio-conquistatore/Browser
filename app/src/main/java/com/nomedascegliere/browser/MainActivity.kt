@@ -1,5 +1,8 @@
 package com.nomedascegliere.browser
 
+import android.app.DownloadManager
+import android.net.Uri
+import android.os.Environment
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -57,7 +60,19 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
-
+                // SENSORE PER I DOWNLOAD
+        session.contentDelegate = object : GeckoSession.ContentDelegate {
+            override fun onExternalResponse(session: GeckoSession, response: GeckoSession.WebResponse) {
+                // Se GeckoView incontra un file che non può mostrare, usa DownloadManager
+                val request = DownloadManager.Request(Uri.parse(response.uri))
+                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "download_browser")
+                
+                val manager = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
+                manager.enqueue(request)
+            }
+        }
+        
         // 4. Logica del pulsante "Vai"
         goButton.setOnClickListener {
             var input = urlBar.text.toString().trim()
