@@ -71,9 +71,18 @@ class MainActivity : AppCompatActivity() {
             session.loadUri(input)
         }
 
-        // 5. Logica Indietro e Avanti
-        btnBack.setOnClickListener { session.goBack() }
-        btnForward.setOnClickListener { session.goForward() }
+                // 5. Logica Indietro e Avanti (con controllo di sicurezza)
+        btnBack.setOnClickListener { 
+            if (session.canGoBack()) {
+                session.goBack() 
+            }
+        }
+        
+        btnForward.setOnClickListener { 
+            if (session.canGoForward()) {
+                session.goForward() 
+            }
+        }
 
         // 6. Logica Nuova Scheda (Tabs)
         btnTabs.setOnClickListener {
